@@ -1,7 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
-using Student_Management_System.Data;
-using Student_Management_System.Models;
-using Student_Management_System.utils;
+using StudentManagement.Core.Repositories;
+using StudentManagement.Core.Models;
+using StudentManagement.Core.Services;
+namespace Student_Management_System.utils;
 class Program
 {
     static void Main()

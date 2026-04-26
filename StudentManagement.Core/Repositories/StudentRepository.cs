@@ -1,7 +1,8 @@
-﻿using Microsoft.Data.SqlClient;
-using Student_Management_System.Models;
+﻿using StudentManagement.Core.Models;
+using StudentManagement.Core.Interfaces;
+using Microsoft.Data.SqlClient;
 
-namespace Student_Management_System.Data
+namespace StudentManagement.Core.Repositories
 {
     public class StudentRepository : IStudentRepository
     {
@@ -159,6 +160,37 @@ namespace Student_Management_System.Data
                     return count > 0;
                 }
             }
+        }
+        public Student? GetStudentById(int id)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                string query = "SELECT * FROM Students WHERE StudentID = @id";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", id);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            return new Student
+                            {
+                                StudentID = reader.GetInt32(0),
+                                Name = reader.GetString(1),
+                                Age = reader.GetInt32(2),
+                                Course = reader.GetString(3),
+                                YearLevel = reader.GetInt32(4)
+                            };
+                        }
+                    }
+                }
+            }
+
+            return null;
         }
     }
 }
